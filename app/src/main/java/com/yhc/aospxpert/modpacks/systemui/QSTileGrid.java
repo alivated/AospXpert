@@ -34,7 +34,7 @@ public class QSTileGrid extends XposedModPack {
 	public static final String listenPackage = Constants.SYSTEM_UI_PACKAGE;
 
 	private static final int NOT_SET = 0;
-	private static final int QS_COL_NOT_SET = 1;
+	private static final int QS_COL_NOT_SET = 0;
 	private static final int QQS_NOT_SET = 4;
 
 	private static int QSRowQty = NOT_SET;
