@@ -25,10 +25,10 @@
 		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
 			android:key="QSColQty"
 			android:title="@string/qs_cols_number"
-			app:defaultValue="1"
+			app:defaultValue="0"
 			app:iconSpaceReserved="false"
 			app:maxVal="4"
-			app:minVal="1"
+			app:minVal="0"
 			app:updatesContinuously="false" />
 
 		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
@@ -59,10 +59,10 @@
 		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
 			android:key="QSColQtyL"
 			android:title="@string/qs_cols_number"
-			app:defaultValue="1"
+			app:defaultValue="0"
 			app:iconSpaceReserved="false"
 			app:maxVal="4"
-			app:minVal="1"
+			app:minVal="0"
 			app:updatesContinuously="false" />
 
 		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
