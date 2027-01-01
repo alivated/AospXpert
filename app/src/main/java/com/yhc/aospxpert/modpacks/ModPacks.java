@@ -6,6 +6,7 @@ import android.os.Build;
 
 import java.util.ArrayList;
 
+import com.yhc.aospxpert.modpacks.allApps.CornerRadiusMod;
 import com.yhc.aospxpert.modpacks.allApps.HookTester;
 import com.yhc.aospxpert.modpacks.allApps.OverScrollDisabler;
 import com.yhc.aospxpert.modpacks.android.BrightnessRange;
@@ -174,6 +175,7 @@ public class ModPacks {
 
 		//All Apps
 		modPacks.add(OverScrollDisabler.class);
+		modPacks.add(CornerRadiusMod.class);
 
 		return modPacks;
 	}
