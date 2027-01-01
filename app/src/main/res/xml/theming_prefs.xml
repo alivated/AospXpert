@@ -24,6 +24,16 @@
 		android:title="@string/power_menu_overlays_title"
 		app:iconSpaceReserved="false" />
 
+	<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
+		android:key="UICornerRadius"
+		android:title="@string/ui_corner_radius_title"
+		app:defaultValue="100"
+		app:iconSpaceReserved="false"
+		app:maxVal="250"
+		app:minVal="0"
+		app:tickInterval="5"
+		app:updatesContinuously="false" />
+
 	<com.yhc.aospxpert.ui.preferences.MaterialPreference
 		android:key="icon_packs"
 		android:title="@string/icon_packs_title"
