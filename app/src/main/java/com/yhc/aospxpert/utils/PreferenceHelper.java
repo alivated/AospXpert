@@ -423,13 +423,13 @@ public class PreferenceHelper {
 				return statusbarHeightFactor == 100 ? fragmentCompat.getString(R.string.word_default) : statusbarHeightFactor + "%";
 
 			case "QSColQty":
-				int QSColQty = instance.mPreferences.getSliderInt("QSColQty", 2);
+				int QSColQty = instance.mPreferences.getSliderInt("QSColQty", 0);
 
 				if (instance.mPreferences.getSliderInt("QSColQtyL", 2) > QSColQty) {
 					instance.mPreferences.edit().putInt("QSColQtyL", QSColQty).apply();
 				}
 
-				return (QSColQty == 1) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSColQty);
+				return (QSColQty == 0) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSColQty);
 
 			case "QSRowQty":
 				int QSRowQty = instance.mPreferences.getSliderInt("QSRowQty", 0);
@@ -444,8 +444,8 @@ public class PreferenceHelper {
 				return (QSRowQtyL == 0) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSRowQtyL);
 
 			case "QSColQtyL":
-				int QSColQtyL = instance.mPreferences.getSliderInt("QSColQtyL", 1);
-				return (QSColQtyL == 1) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSColQtyL);
+				int QSColQtyL = instance.mPreferences.getSliderInt("QSColQtyL", 0);
+				return (QSColQtyL == 0) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSColQtyL);
 
 			case "QQSTileQtyL":
 				int QQSTileQtyL = instance.mPreferences.getSliderInt("QQSTileQtyL", 4);
@@ -526,8 +526,8 @@ public class PreferenceHelper {
 			//Other special cases
 			switch (key) {
 				case "QSColQtyL":
-					int QSColQty = instance.mPreferences.getSliderInt( "QSColQty", 1);
-					QSColQty += QSColQty == 1 ? 1 : 0;
+					int QSColQty = instance.mPreferences.getSliderInt( "QSColQty", 0);
+					QSColQty += QSColQty == 0 ? 2 : 0;
 					((RangeSliderPreference) preference).setMax(QSColQty);
 					break;
 
