@@ -12,7 +12,6 @@ jobs:
           java-version: '17'
           distribution: temurin
           cache: gradle
-      - run: unzip -o qs-navbar-update.zip
       - run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
