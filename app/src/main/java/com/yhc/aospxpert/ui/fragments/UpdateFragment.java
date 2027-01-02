@@ -65,7 +65,7 @@ import com.yhc.aospxpert.utils.PreferenceHelper;
 
 
 public class UpdateFragment extends BaseFragment {
-	public static final String MOD_NAME = "AospXpert";
+	public static final String MOD_NAME = "AOSPXpert";
 	public static final String MAGISK_UPDATE_DIR = "/data/adb/modules_update";
 	public static final String MAGISK_MODULES_DIR = "/data/adb/modules";
 	private static final String updateRoot = String.format("%s/%s", MAGISK_UPDATE_DIR, MOD_NAME);
