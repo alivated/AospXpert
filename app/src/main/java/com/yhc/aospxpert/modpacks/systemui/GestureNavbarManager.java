@@ -80,7 +80,7 @@ public class GestureNavbarManager extends XposedModPack {
 			widthFactor = 0f;
 		}
 
-		if (Key.length > 0) {
+		if (Key.length > 0 && java.util.Arrays.asList("GesPillWidthModPos", "GesPillHeightFactor", "HideNavbar", "taskBarMode").contains(Key[0])) {
 			refreshNavbar();
 		}
 		//endregion
