@@ -15,7 +15,7 @@
 		<item name="android:navigationBarColor">@android:color/transparent</item>
 		<item name="android:windowLightNavigationBar">?attr/isLightTheme</item>
 		<item name="android:enforceNavigationBarContrast">false</item>
-		<item name="fontFamily">@font/google_sans_text_400</item>
+		<item name="fontFamily">sans-serif</item>
 		<item name="seekBarStyle">@style/Material3.SeekBar</item>
 		<item name="extendedFloatingActionButtonStyle">@style/Widget.ExtendedFloatingActionButton
 		</item>
