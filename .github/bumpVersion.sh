@@ -2,6 +2,10 @@
 
 NEWVERCODE=$(($(cat app/build.gradle.kts | grep versionCode | tr -s ' ' | cut -d "=" -f 2 | tr -d '\r' | tr -d ' ') + 1 ))
 NEWVERNAME=${GITHUB_REF_NAME/v/}
+MODULEVERNAME=$NEWVERNAME
+if [ "$GITHUB_REF_NAME" = "canary" ]; then
+  MODULEVERNAME="AOSP Canary $NEWVERCODE"
+fi
 
 #Prepare gradle script for build
 sed -i 's/versionCode.*/versionCode = '$NEWVERCODE'/' app/build.gradle.kts
@@ -9,8 +13,9 @@ sed -i 's/versionName.*/versionName = "'$NEWVERNAME'"/' app/build.gradle.kts
 
 #prepare magisk module props
 #Xposed
-sed -i 's/version=.*/version='$NEWVERNAME'/' MagiskModBase/module.prop
+sed -i 's/version=.*/version='$MODULEVERNAME'/' MagiskModBase/module.prop
 sed -i 's/versionCode=.*/versionCode='$NEWVERCODE'/' MagiskModBase/module.prop
+sed -i 's/^author=.*/author=Alivated/' MagiskModBase/module.prop
 #Full
 sed -i 's/version=.*/version='$NEWVERNAME'/' MagiskModAddon/module.prop
 sed -i 's/versionCode=.*/versionCode='$NEWVERCODE'/' MagiskModAddon/module.prop

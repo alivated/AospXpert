@@ -1,4 +1,4 @@
-name: Module Release
+name: Release
 on: workflow_dispatch
 permissions:
   contents: write
@@ -31,9 +31,9 @@ jobs:
       - name: Make Magisk zip
         run: |
           RAW=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME
-          sed -i "s/^version=.*/version=aosp canary $CODE/; s/^versionCode=.*/versionCode=$CODE/; s#^updateJson=.*#updateJson=$RAW/latestCanary.json#" MagiskModBase/module.prop
+          sed -i "s/^version=.*/version=AOSP Canary $CODE/; s/^versionCode=.*/versionCode=$CODE/; s#^updateJson=.*#updateJson=$RAW/latestCanary.json#" MagiskModBase/module.prop
           DETAILS="Build $CODE, $(date -u +%Y-%m-%d), commit ${GITHUB_SHA::7}. Customized AOSPXpert for AOSP-like ROMs, Android 13+."
-          sed -i "s/^author=.*/author=Alivated, based on work by AOSPXpert Team/; s|^description=.*|description=$DETAILS|" MagiskModBase/module.prop
+          sed -i "s/^author=.*/author=Alivated/; s|^description=.*|description=$DETAILS|" MagiskModBase/module.prop
           cp app/build/outputs/apk/debug/AOSPXpert.apk MagiskModBase/system/priv-app/AOSPXpert/
           (cd MagiskModBase && zip -r -9 -q ../AOSPXpert.zip .)
       - name: Publish release and update file
