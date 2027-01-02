@@ -44,6 +44,8 @@ public class QSTileGrid extends XposedModPack {
 	private static int QSRowQtyL = NOT_SET;
 	private static int QSColQtyL = QS_COL_NOT_SET;
 	private static int QQSTileQtyL = QQS_NOT_SET;
+	private static int QQSColQty = QS_COL_NOT_SET;
+	private static int QQSColQtyL = QS_COL_NOT_SET;
 
 	private static Float labelSize = null, secondaryLabelSize = null;
 	private static int labelSizeUnit = -1, secondaryLabelSizeUnit = -1;
@@ -85,10 +87,13 @@ public class QSTileGrid extends XposedModPack {
 		if(QSColQtyL < QS_COL_NOT_SET) QSColQtyL = QS_COL_NOT_SET;
 		QQSTileQtyL = Xprefs.getSliderInt( "QQSTileQtyL", QQS_NOT_SET);
 
+		QQSColQty = Xprefs.getSliderInt( "QQSColQty", QS_COL_NOT_SET);
+		QQSColQtyL = Xprefs.getSliderInt( "QQSColQtyL", QS_COL_NOT_SET);
+
 		QSLabelScaleFactor = (Xprefs.getSliderFloat( "QSLabelScaleFactor", 0) + 100) / 100f;
 		QSSecondaryLabelScaleFactor = (Xprefs.getSliderFloat( "QSSecondaryLabelScaleFactor", 0) + 100) / 100f;
 
-		if (Key.length > 0 && (Key[0].equals("QSRowQty") || Key[0].equals("QSColQty") || Key[0].equals("QQSTileQty") || Key[0].equals("QSRowQtyL") || Key[0].equals("QSColQtyL") || Key[0].equals("QQSTileQtyL"))) {
+		if (Key.length > 0 && (Key[0].equals("QSRowQty") || Key[0].equals("QSColQty") || Key[0].equals("QQSTileQty") || Key[0].equals("QSRowQtyL") || Key[0].equals("QSColQtyL") || Key[0].equals("QQSTileQtyL") || Key[0].startsWith("QQSColQty"))) {
 			SystemUtils.doubleToggleDarkMode();
 		}
 	}
@@ -125,7 +130,7 @@ public class QSTileGrid extends XposedModPack {
 		final int tileLayoutHookSize = TileLayoutClass
 				.after("updateResources")
 				.run(param -> {
-					if(getQSCols() != QS_COL_NOT_SET || getQSRows() != NOT_SET)
+					if(getCols(param.thisObject) != QS_COL_NOT_SET || getQSRows() != NOT_SET)
 					{
 						param.setResult(updateTileLayoutResources(param.thisObject));
 					}
@@ -143,7 +148,7 @@ public class QSTileGrid extends XposedModPack {
 					setObjectField(param.thisObject, "mMaxAllowedRows", Math.max(1, QSRows));
 
 					if(tileLayoutHookSize == 0) {
-						if (getQSCols() != QS_COL_NOT_SET || getQSRows() != NOT_SET) {
+						if (getCols(param.thisObject) != QS_COL_NOT_SET || getQSRows() != NOT_SET) {
 							param.setResult(updateTileLayoutResources(param.thisObject));
 						}
 					}
@@ -284,14 +289,9 @@ public class QSTileGrid extends XposedModPack {
 		TileLayoutClass
 				.before("setMaxColumns")
 				.run(param -> {
-					Context context = (Context) getObjectField(param.thisObject, "mContext");
-					boolean isLandscape = context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-					if (!isLandscape && QSColQty != QS_COL_NOT_SET) {
-						param.args[0] = QSColQty;
-					}
-					else if (isLandscape && QSColQtyL != QS_COL_NOT_SET)
-					{
-						param.args[0] = QSColQtyL;
+					int cols = getCols(param.thisObject);
+					if (cols != QS_COL_NOT_SET) {
+						param.args[0] = cols;
 					}
 				});
 	}
@@ -317,7 +317,7 @@ public class QSTileGrid extends XposedModPack {
 	@SuppressLint("DiscouragedApi")
 	private boolean updateTileLayoutResources(Object thisObject) {
 		final Resources res = mContext.getResources();
-		int QSCols = getQSCols();
+		int QSCols = getCols(thisObject);
 		if(QSCols == QS_COL_NOT_SET)
 		{
 			QSCols = res.getInteger(res.getIdentifier("quick_settings_num_columns", "integer", mContext.getPackageName()));
@@ -353,6 +353,17 @@ public class QSTileGrid extends XposedModPack {
 		return mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT
 				? QSColQty
 				: QSColQtyL;
+	}
+
+	/** QQS has its own column count; 0 means follow Quick Settings. */
+	private int getCols(Object tileLayout) {
+		if (tileLayout.getClass().getName().contains("QQS")) {
+			int cols = mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT
+					? QQSColQty
+					: QQSColQtyL;
+			if (cols != QS_COL_NOT_SET) return cols;
+		}
+		return getQSCols();
 	}
 
 	private int getQSRows() {
