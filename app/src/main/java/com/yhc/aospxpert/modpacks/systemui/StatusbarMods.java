@@ -109,6 +109,10 @@ public class StatusbarMods extends XposedModPack {
 
 	//region network traffic
 	private FrameLayout NTQSHolder = null;
+	//where the status bar monitor sits on screen while the panel is closed
+	private final int[] NTSBHomePosition = new int[]{-1, -1};
+	private int NTSBHomeRight = -1;
+	private boolean NTSBTracking = false;
 	private static boolean networkOnSBEnabled = false;
 	private static boolean networkOnQSEnabled = false;
 	private static int networkTrafficPosition = POSITION_LEFT;
@@ -373,6 +377,7 @@ public class StatusbarMods extends XposedModPack {
 		}
 		placeNTSB();
 		placeNTQS();
+		trackNTSBPosition();
 
 		//endregion network settings
 
@@ -493,6 +498,22 @@ public class StatusbarMods extends XposedModPack {
 			});
 		} catch (Throwable ignored) {
 		}
+	}
+
+	private void trackNTSBPosition() {
+		if (NTSBTracking || networkTrafficSB == null) return;
+		networkTrafficSB.post(() -> {
+			if (NTSBTracking || !networkTrafficSB.isAttachedToWindow()) return;
+			NTSBTracking = true;
+			networkTrafficSB.getViewTreeObserver().addOnPreDrawListener(() -> {
+				//the panel's views are only shown while it is open (or on the lock screen)
+				if (networkTrafficSB.getWidth() > 0 && (NTQSHolder == null || !NTQSHolder.isShown())) {
+					networkTrafficSB.getLocationOnScreen(NTSBHomePosition);
+					NTSBHomeRight = NTSBHomePosition[0] + networkTrafficSB.getWidth();
+				}
+				return true;
+			});
+		});
 	}
 
 	private void placeNTQS() {
@@ -716,18 +737,17 @@ public class StatusbarMods extends XposedModPack {
 					NTQSHolder = new FrameLayout(mContext);
 					FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT);
 					lp.gravity = Gravity.RIGHT;
+					//distance of the QS copy from the right and top edges, so it matches the status bar one
+					float density = mContext.getResources().getDisplayMetrics().density;
+					lp.rightMargin = Math.round(110 * density);
+					lp.topMargin = Math.round(2 * density);
 					NTQSHolder.getViewTreeObserver().addOnPreDrawListener(() -> {
-						if (networkTrafficSB != null && networkTrafficSB.getWidth() > 0
-								&& networkTrafficQS != null && networkTrafficQS.getWidth() > 0) {
-							int[] sb = new int[2];
-							int[] qs = new int[2];
-							networkTrafficSB.getLocationOnScreen(sb);
-							networkTrafficQS.getLocationOnScreen(qs);
-							int dx = sb[0] - qs[0];
-							int dy = sb[1] - qs[1];
-							if (dx != 0 || dy != 0) {
-								NTQSHolder.setTranslationX(NTQSHolder.getTranslationX() + dx);
-								NTQSHolder.setTranslationY(NTQSHolder.getTranslationY() + dy);
+						if (NTSBHomeRight > 0) {
+							int right = Math.max(0, mContext.getResources().getDisplayMetrics().widthPixels - NTSBHomeRight);
+							if (lp.rightMargin != right || lp.topMargin != NTSBHomePosition[1]) {
+								lp.rightMargin = right;
+								lp.topMargin = NTSBHomePosition[1];
+								NTQSHolder.setLayoutParams(lp);
 							}
 						}
 						return true;
