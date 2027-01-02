@@ -443,6 +443,11 @@ public class PreferenceHelper {
 				int QSRowQtyL = instance.mPreferences.getSliderInt("QSRowQtyL", 0);
 				return (QSRowQtyL == 0) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSRowQtyL);
 
+			case "QQSColQty":
+			case "QQSColQtyL":
+				int QQSCols = instance.mPreferences.getSliderInt(key, 0);
+				return (QQSCols == 0) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QQSCols);
+
 			case "QSColQtyL":
 				int QSColQtyL = instance.mPreferences.getSliderInt("QSColQtyL", 0);
 				return (QSColQtyL == 0) ? fragmentCompat.getString(R.string.word_default) : String.valueOf(QSColQtyL);
