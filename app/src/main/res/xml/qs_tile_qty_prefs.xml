@@ -32,12 +32,21 @@
 			app:updatesContinuously="false" />
 
 		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
+			android:key="QQSColQty"
+			android:title="@string/qqs_cols_number"
+			app:defaultValue="0"
+			app:iconSpaceReserved="false"
+			app:maxVal="4"
+			app:minVal="0"
+			app:updatesContinuously="false" />
+
+		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
 			android:key="QQSTileQty"
 			android:title="@string/qqs_tiles_number"
 			app:defaultValue="4"
 			app:iconSpaceReserved="false"
 			app:maxVal="8"
-			app:minVal="2"
+			app:minVal="1"
 			app:updatesContinuously="false" />
 
 	</com.yhc.aospxpert.ui.preferences.MaterialPreferenceCategory>
@@ -66,12 +75,21 @@
 			app:updatesContinuously="false" />
 
 		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
+			android:key="QQSColQtyL"
+			android:title="@string/qqs_cols_number"
+			app:defaultValue="0"
+			app:iconSpaceReserved="false"
+			app:maxVal="4"
+			app:minVal="0"
+			app:updatesContinuously="false" />
+
+		<com.yhc.aospxpert.ui.preferences.MaterialRangeSliderPreference
 			android:key="QQSTileQtyL"
 			android:title="@string/qqs_tiles_number"
 			app:defaultValue="4"
 			app:iconSpaceReserved="false"
 			app:maxVal="8"
-			app:minVal="2"
+			app:minVal="1"
 			app:updatesContinuously="false" />
 
 	</com.yhc.aospxpert.ui.preferences.MaterialPreferenceCategory>
