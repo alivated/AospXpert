@@ -25,11 +25,15 @@ jobs:
           sed -i "s/versionCode = .*/versionCode = $CODE/; s/versionName = .*/versionName = \"aosp-canary-$CODE\"/" app/build.gradle.kts
           echo "$KEYSTORE_BASE64" | base64 -d > my.p12
           printf 'keyAlias=aospxpert\nkeyPassword=%s\nstoreFile=my.p12\nstorePassword=%s\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > release-keystore.properties
+      - name: Write the app name as one word
+        run: grep -rlI "AOSP Xpert" app/src/main MagiskModBase | xargs -r sed -i 's/AOSP Xpert/AOSPXpert/g'
       - run: chmod +x gradlew && ./gradlew assembleDebug
       - name: Make Magisk zip
         run: |
           RAW=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME
           sed -i "s/^version=.*/version=aosp canary $CODE/; s/^versionCode=.*/versionCode=$CODE/; s#^updateJson=.*#updateJson=$RAW/latestCanary.json#" MagiskModBase/module.prop
+          DETAILS="Build $CODE, $(date -u +%Y-%m-%d), commit ${GITHUB_SHA::7}. Customized AOSPXpert for AOSP-like ROMs, Android 13+."
+          sed -i "s/^author=.*/author=Alivated, based on work by AOSPXpert Team/; s|^description=.*|description=$DETAILS|" MagiskModBase/module.prop
           cp app/build/outputs/apk/debug/AOSPXpert.apk MagiskModBase/system/priv-app/AOSPXpert/
           (cd MagiskModBase && zip -r -9 -q ../AOSPXpert.zip .)
       - name: Publish release and update file
