@@ -1,5 +1,7 @@
 name: My APK Build
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,8 +14,35 @@ jobs:
           java-version: '17'
           distribution: temurin
           cache: gradle
+      - name: Set version and signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "KEYSTORE_BASE64 secret is missing"; exit 1; }
+          CODE=$((428 + GITHUB_RUN_NUMBER))
+          echo "CODE=$CODE" >> "$GITHUB_ENV"
+          sed -i "s/versionCode = .*/versionCode = $CODE/; s/versionName = .*/versionName = \"aosp-canary-$CODE\"/" app/build.gradle.kts
+          echo "$KEYSTORE_BASE64" | base64 -d > my.p12
+          printf 'keyAlias=aospxpert\nkeyPassword=%s\nstoreFile=my.p12\nstorePassword=%s\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > release-keystore.properties
       - run: chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v6
-        with:
-          name: AospXpert-debug
-          path: app/build/outputs/apk/debug/*.apk
+      - name: Make Magisk zip
+        run: |
+          RAW=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME
+          sed -i "s/^version=.*/version=aosp canary $CODE/; s/^versionCode=.*/versionCode=$CODE/; s#^updateJson=.*#updateJson=$RAW/latestCanary.json#" MagiskModBase/module.prop
+          cp app/build/outputs/apk/debug/AOSPXpert.apk MagiskModBase/system/priv-app/AOSPXpert/
+          (cd MagiskModBase && zip -r -9 -q ../AOSPXpert.zip .)
+      - name: Publish release and update file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-$CODE" AOSPXpert.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Build $CODE" --notes "Build $CODE"
+          ZIP=https://github.com/$GITHUB_REPOSITORY/releases/download/build-$CODE/AOSPXpert.zip
+          LOG=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME/CanaryChangelog.md
+          printf '{\n  "version": "canary-%s",\n  "versionCode": %s,\n  "zipUrl": "%s",\n  "zipUrl_Xposed": "%s",\n  "zipUrl_Full": "%s",\n  "changelog": "%s"\n}\n' "$CODE" "$CODE" "$ZIP" "$ZIP" "$ZIP" "$LOG" > /tmp/latest.json
+          git checkout -- .
+          cp /tmp/latest.json latestCanary.json
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "Publish build $CODE" latestCanary.json
+          git push origin "HEAD:$GITHUB_REF_NAME"
