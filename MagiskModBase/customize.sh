@@ -129,6 +129,12 @@ assertPixelRom()
 
 assertAospRom()
 {
+  # Updates skip the question: the in-app installer shows nothing while it waits for a key
+  if pm path "$PKGNAME" > /dev/null 2>&1; then
+    ui_print 'Updating an existing installation.'
+    return
+  fi
+
   ui_print ''
   ui_print '*******************************'
   ui_print 'This Magisk/KernelSU module is designed'
