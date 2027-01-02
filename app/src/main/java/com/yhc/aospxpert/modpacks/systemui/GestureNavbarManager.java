@@ -93,6 +93,7 @@ public class GestureNavbarManager extends XposedModPack {
 	//region pill size
 	private void refreshNavbar() {
 		try {
+			((ViewGroup) mNavigationBarInflaterView).removeAllViews();
 			callMethod(mNavigationBarInflaterView, "onFinishInflate");
 		} catch (Throwable ignored) {}
 	}
@@ -209,7 +210,6 @@ public class GestureNavbarManager extends XposedModPack {
 				.afterConstruction()
 				.run(param -> {
 					mNavigationBarInflaterView = param.thisObject;
-					refreshNavbar();
 				});
 
 		NavigationBarInflaterViewClass
