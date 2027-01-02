@@ -1,4 +1,4 @@
-name: Update
+name: Module Release
 on: workflow_dispatch
 permissions:
   contents: write
