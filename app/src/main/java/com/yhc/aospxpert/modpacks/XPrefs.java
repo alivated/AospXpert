@@ -13,7 +13,7 @@ public class XPrefs {
 
 	@SuppressLint("StaticFieldLeak")
 	public static ExtendedRemotePreferences Xprefs;
-	public static final String MagiskRoot = "/data/adb/modules/AospXpert";
+	public static final String MagiskRoot = "/data/adb/modules/AOSPXpert";
 	private static String packageName;
 
 	private static final OnSharedPreferenceChangeListener listener = (sharedPreferences, key) -> loadEverything(packageName, key);
