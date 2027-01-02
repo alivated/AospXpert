@@ -715,7 +715,20 @@ public class StatusbarMods extends XposedModPack {
 					QSBH = param.thisObject;
 					NTQSHolder = new FrameLayout(mContext);
 					FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT);
-					lp.gravity = Gravity.CENTER_HORIZONTAL;
+					lp.gravity = Gravity.RIGHT;
+					NTQSHolder.getViewTreeObserver().addOnPreDrawListener(() -> {
+						if (networkTrafficSB != null && networkTrafficSB.getWidth() > 0) {
+							int[] pos = new int[2];
+							networkTrafficSB.getLocationOnScreen(pos);
+							int margin = Math.max(0, mContext.getResources().getDisplayMetrics().widthPixels
+									- pos[0] - networkTrafficSB.getWidth());
+							if (lp.rightMargin != margin) {
+								lp.rightMargin = margin;
+								NTQSHolder.setLayoutParams(lp);
+							}
+						}
+						return true;
+					});
 					NTQSHolder.setLayoutParams(lp);
 					((FrameLayout) QSBH).addView(NTQSHolder);
 					placeNTQS();
