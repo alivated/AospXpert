@@ -1,8 +1,8 @@
 {
-  "version": "canary-435",
-  "versionCode": 435,
-  "zipUrl": "https://github.com/alivated/AOSPXpert/releases/download/build-435/AOSPXpert.zip",
-  "zipUrl_Xposed": "https://github.com/alivated/AOSPXpert/releases/download/build-435/AOSPXpert.zip",
-  "zipUrl_Full": "https://github.com/alivated/AOSPXpert/releases/download/build-435/AOSPXpert.zip",
+  "version": "canary-436",
+  "versionCode": 436,
+  "zipUrl": "https://github.com/alivated/AOSPXpert/releases/download/build-436/AOSPXpert.zip",
+  "zipUrl_Xposed": "https://github.com/alivated/AOSPXpert/releases/download/build-436/AOSPXpert.zip",
+  "zipUrl_Full": "https://github.com/alivated/AOSPXpert/releases/download/build-436/AOSPXpert.zip",
   "changelog": "https://raw.githubusercontent.com/alivated/AOSPXpert/aosp-canary/CanaryChangelog.md"
 }
